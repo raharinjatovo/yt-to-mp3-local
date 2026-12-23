@@ -1,0 +1,9 @@
+#!/bin/sh
+# audio URL : telecharge l'audio YouTube en MP3 dans Musique (Git Bash)
+if [ $# -eq 0 ]; then
+  printf "Colle l'URL YouTube : "
+  read -r url
+  [ -n "$url" ] || exit 1
+  set -- "$url"
+fi
+exec yt-dlp -x --audio-format mp3 --audio-quality 0 --embed-metadata --embed-thumbnail --no-playlist -P "$USERPROFILE/Music" -o "%(title)s.%(ext)s" "$@"

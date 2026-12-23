@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube en MP3",
+  "version": "1.0",
+  "description": "Propose de télécharger chaque vidéo YouTube en MP3 avec la commande audio.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuV4bXRKBl5GnvMLdvMp5+WxhL9MZqxWQvfjOrZ6cTUIVjzcqvaSkLi8vamTun3rhZR6fb2x5euSvlgVsvTo3Xx9r5wvdQwMivjVE1gYO1JNkWHtpKP6NtKQDGxX+YknnCilEkBMNO3qi/FWY++zKF6Nbnav8bxNg74dPMiZ2vxUazMIJbYjtyEN11hvYusaYMECIHnXSoLMwhfAeGERkY6b2AbIbX9nd1iL4o767e+kEjwmaBJrrp8z8Y9fwCJLa36+AmS3O6tslCcvCiAMN8m287hXpJCHe+aePVyCAicec6QlcDmcghj6galv0Z0Qo67oFmthvN6X3mGnY7ox3+QIDAQAB",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
